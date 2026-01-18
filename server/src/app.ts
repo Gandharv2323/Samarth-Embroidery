@@ -26,6 +26,11 @@ import designRoutes from './routes/designRoutes';
 app.use('/api/auth', authRoutes);
 app.use('/api/designs', designRoutes);
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+// Export for Vercel
+export default app;
+
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
